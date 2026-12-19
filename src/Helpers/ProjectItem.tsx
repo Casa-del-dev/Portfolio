@@ -1,19 +1,8 @@
 import "./ProjectItem.css";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, FileText, Github } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-
-interface ProjectCardProps {
-  title: string;
-  year: number;
-  yearEnd?: number;
-  detailLink: string;
-  abstract: string;
-  image: string;
-  tags: string[];
-  github?: string;
-  website?: string;
-}
+import type { ProjectType } from "../Types/Projects";
 
 export default function ProjectCard({
   title,
@@ -25,9 +14,11 @@ export default function ProjectCard({
   tags,
   github,
   website,
-}: ProjectCardProps) {
+  paper,
+}: ProjectType) {
   const [showAllTags, setShowAllTags] = useState(false);
   const thresholdProjects = useResponsiveThreshold(0, 0.2);
+  const titleLink = detailLink ?? website;
 
   function useResponsiveThreshold(smallVpValue: number, normalValue: number) {
     const [t, setT] = useState(normalValue);
@@ -59,9 +50,13 @@ export default function ProjectCard({
       {/* Title */}
       <div className="header-project">
         <h2 className="project-title">
-          <a href={detailLink} rel="noopener noreferrer">
-            {title}
-          </a>
+          {titleLink ? (
+            <a href={titleLink} rel="noopener noreferrer">
+              {title}
+            </a>
+          ) : (
+            title
+          )}
         </h2>
 
         {/* Year */}
@@ -131,6 +126,11 @@ export default function ProjectCard({
           {github && (
             <a href={github} target="_blank" rel="noopener noreferrer">
               <Github size={18} /> GitHub
+            </a>
+          )}
+          {paper && (
+            <a href={paper} target="_blank" rel="noopener noreferrer">
+              <FileText size={18} /> Paper
             </a>
           )}
           {detailLink && (

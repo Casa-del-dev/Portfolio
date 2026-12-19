@@ -22,7 +22,7 @@ export function Footer() {
           </a>
         </div>
       </div>
-      <div className="last-updated">Last updated: 18.10.2025</div>
+      <div className="last-updated">Last updated: 18.10.2026</div>
     </div>
   );
 }

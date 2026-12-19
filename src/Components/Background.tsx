@@ -45,6 +45,15 @@ const EDUCATION: EduItem[] = [
 
 const WORK: WorkItem[] = [
   {
+    position: "Internship",
+    company: "Jet Aviation",
+    logo: "/Logos/Placeholder.png",
+    startYear: 2027,
+    startMonth: "March",
+    status: "planned",
+    description: [],
+  },
+  {
     position: "GenAI R&D Engineer",
     company: "ETH AI Center",
     logo: "/Logos/AICENTER.png",
@@ -53,12 +62,11 @@ const WORK: WorkItem[] = [
     endYear: "Present",
     status: "ongoing",
     description: [
-      "Developing and improving the front-end of the open-source EthelApp platform using React and TypeScript",
-      "Implementing user interfaces and interaction flows that support 20,000+ students across STEM courses at ETH",
-      "Designing and implementing an interactive flow that enables ~2,000 students to upload and grade their exams simultaneously",
-      "Collaborating with researchers and instructors to design and iterate on educational AI tools",
-      "Ensuring smooth integration between front-end components and Python-based backend systems",
-      "Maintaining clear documentation and contributing to the open-source community under GNU-GPL",
+      "Develop and maintain EthelExam, an open-source platform for exam processing, grading, review, and feedback used in ETH courses.",
+      "Develop React and TypeScript frontend features and maintain automated end-to-end tests with Playwright to validate key application workflows and catch regressions.",
+      "Develop a modular Agent2Agent (A2A) orchestration system for the Ethel AI ecosystem, enabling specialized agents to communicate, delegate tasks, and coordinate multi-step workflows.",
+      "Integrate backend services and agent workflows with existing applications, debugging and improving interactions between components.",
+      "Collaborate with technical and non-technical stakeholders to take features from requirements through implementation, testing, and deployment.",
     ],
   },
   {
@@ -67,8 +75,9 @@ const WORK: WorkItem[] = [
     logo: "/Logos/ASTAZ.png",
     startYear: 2025,
     startMonth: "Jun",
-    endYear: "Present",
-    status: "ongoing",
+    endYear: 2026,
+    endMonth: "December",
+    status: "done",
     description: [
       "Maintain a website with 4,000+ registered users.",
       "Deploy and operate the site on Hostpoint with a PHP backend.",
@@ -83,7 +92,7 @@ export default function Resume() {
   const workRef = useRef<HTMLOListElement | null>(null);
 
   const [expanded, setExpanded] = useState<boolean[]>(() =>
-    WORK.map(() => false)
+    WORK.map(() => false),
   );
 
   const toggleExpanded = (idx: number) => {
@@ -115,7 +124,7 @@ export default function Resume() {
         io.disconnect();
 
         const lastEdu = eduEl.querySelector<HTMLLIElement>(
-          "li.edu-step-vertical:last-of-type"
+          "li.edu-step-vertical:last-of-type",
         );
 
         if (prefersReduced || !lastEdu) {
@@ -134,7 +143,7 @@ export default function Resume() {
 
         lastEdu.addEventListener("transitionend", onEnd, { once: true });
       },
-      { threshold: 0.35 }
+      { threshold: 0.35 },
     );
 
     io.observe(eduEl);
@@ -255,10 +264,10 @@ export default function Resume() {
                           {item.endYear === "Present"
                             ? " – Present"
                             : item.endYear
-                            ? ` – ${item.endMonth ? `${item.endMonth} ` : ""}${
-                                item.endYear
-                              }`
-                            : ""}
+                              ? ` – ${item.endMonth ? `${item.endMonth} ` : ""}${
+                                  item.endYear
+                                }`
+                              : ""}
                         </>
                       )}
                     </div>

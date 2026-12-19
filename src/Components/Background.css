@@ -10,7 +10,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr; /* education | work */
   gap: 3rem 4rem;
-  width: 100%;
   justify-content: space-around;
 }
 
@@ -47,7 +46,9 @@
 
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 420ms ease, transform 420ms ease;
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease;
   transition-delay: calc(60ms + var(--i, 1) * 140ms);
 }
 
@@ -165,6 +166,7 @@
 }
 
 .work-info {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -245,12 +247,17 @@
 
 /* ---- Collapsible description ---- */
 .work-desc-wrap {
+  width: 100%;
+  max-width: 53ch;
+  align-self: flex-end;
   contain: strict;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
   margin-top: 0.3rem;
-  transition: max-height 420ms ease, opacity 300ms ease 60ms;
+  transition:
+    max-height 420ms ease,
+    opacity 300ms ease 60ms;
 }
 
 .work-desc-wrap.is-open {
@@ -345,6 +352,7 @@
     display: none;
   }
   .work-desc-wrap {
+    align-self: flex-start;
     margin-top: 0rem;
   }
   .work-desc-wrap.is-open {

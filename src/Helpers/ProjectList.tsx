@@ -3,6 +3,29 @@ import type { ProjectType } from "../Types/Projects";
 //will be automatically sorted by yearEnd
 const projects: ProjectType[] = [
   {
+    title: "Beyond3D",
+    year: 2026,
+    yearEnd: 2026,
+    abstract:
+      "Co-authored research introducing Beyond3D, a benchmark evaluating whether vision-language models can track relocated objects and reason about their location after they leave view in egocentric videos. Developed the interactive React and TypeScript research website, including a question viewer combining video, object trajectories, and 3D kitchen scenes. Built data-processing and validation tools to prepare structured question data and organize scene assets for efficient browser delivery.",
+    image: "/ProjectImg/Beyond3d.png",
+    tags: [
+      "Python",
+      "Computer Vision",
+      "Data Processing",
+      "AI Evaluation",
+      "HD-EPIC",
+      "lmms-eval",
+      "React",
+      "TypeScript",
+      "Three.js",
+      "Vite",
+    ],
+    github: "https://github.com/Beyond3D-bench/vlm-evaluation",
+    website: "https://beyond3d-bench.github.io/website/",
+    paper: "https://arxiv.org/abs/2609.34630",
+  },
+  {
     title: "Urban AI",
     year: 2024,
     yearEnd: 2024,
